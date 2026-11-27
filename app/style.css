@@ -1,0 +1,302 @@
+/* Lantern — a Black Friday deal finder with its own look: a dark room, one warm
+   lantern glow. Deep charcoal, amber light, cream type. No web fonts, no images:
+   everything on the page is type, colour and spacing. */
+
+:root {
+  --ink: #f5efe4;
+  --ink-dim: #c9bfa9;
+  --bg: #171310;
+  --panel: #221c17;
+  --panel-edge: #3a2f24;
+  --amber: #ffb020;
+  --amber-soft: #ffcf6e;
+  --green: #7ddf8a;
+  --grey: #9a938a;
+  --red: #ff8a7a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+a { color: var(--amber-soft); }
+
+header {
+  border-bottom: 1px solid var(--panel-edge);
+  background: linear-gradient(180deg, #2b2115, #171310);
+}
+
+.header-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 18px 20px 14px;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--amber);
+  text-decoration: none;
+}
+
+.brand small {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+header .tagline {
+  margin: 0;
+  color: var(--ink-dim);
+  font-size: 14px;
+}
+
+.stats {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  gap: 8px 26px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--ink-dim);
+  border-bottom: 1px solid var(--panel-edge);
+}
+
+.stats b { color: var(--ink); }
+
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 8px 20px 56px;
+}
+
+.hero h1 {
+  font-size: 34px;
+  line-height: 1.15;
+  margin: 22px 0 8px;
+}
+
+.hero p {
+  max-width: 72ch;
+  color: var(--ink-dim);
+  margin: 0 0 18px;
+}
+
+.filters {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: end;
+  padding: 14px;
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  border-radius: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.filters label {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.filters label:first-child { flex: 1 1 220px; }
+
+.filters input,
+.filters select {
+  font: inherit;
+  font-size: 15px;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--panel-edge);
+  border-radius: 8px;
+  padding: 9px 10px;
+  min-width: 0;
+}
+
+.filters input:focus,
+.filters select:focus {
+  outline: 2px solid var(--amber);
+  outline-offset: 1px;
+}
+
+.count {
+  color: var(--ink-dim);
+  font-size: 14px;
+  margin: 16px 0 12px;
+}
+
+.deals {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.store { color: var(--amber); }
+.category { color: var(--ink-dim); }
+
+.card h3 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.card h3 a { color: var(--ink); text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; }
+
+.price-line { margin: 0; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.price-line.big { font-size: 20px; }
+
+.price { font-size: 26px; font-weight: 800; color: var(--amber); }
+.was { color: var(--ink-dim); }
+.off {
+  background: var(--amber);
+  color: #1a1206;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.save-line { margin: 0; color: var(--green); font-weight: 600; font-size: 14px; }
+
+.verdict-line { margin: 0; font-size: 14px; }
+.verdict {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.verdict-new-low { background: var(--green); color: #0d2b12; }
+.verdict-strong { background: var(--amber); color: #1a1206; }
+.verdict-routine { background: #3a332c; color: var(--ink-dim); border: 1px solid var(--panel-edge); }
+.verdict-note { color: var(--ink-dim); }
+
+.checked-line { margin: 0; font-size: 12.5px; color: var(--ink-dim); }
+.buy-line { margin: auto 0 0; padding-top: 6px; }
+
+.buy {
+  display: inline-block;
+  background: var(--amber);
+  color: #1a1206;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 9px 16px;
+  border-radius: 8px;
+}
+.buy:hover { background: var(--amber-soft); }
+
+.compare {
+  margin-top: 28px;
+  padding: 18px;
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  border-radius: 12px;
+}
+
+.compare h2 { margin: 0 0 10px; font-size: 19px; }
+.compare ul { margin: 0; padding-left: 20px; }
+.compare li { margin-bottom: 8px; }
+.compare-other { color: var(--ink-dim); }
+.compare-other em { font-style: normal; color: var(--red); }
+
+.detail { max-width: 720px; }
+.detail h1 { font-size: 30px; line-height: 1.2; margin: 10px 0 14px; }
+.detail dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 20px;
+  margin: 18px 0;
+  padding: 16px;
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  border-radius: 12px;
+}
+.detail dt { font-weight: 700; color: var(--ink-dim); }
+.detail dd { margin: 0; }
+.compare-note {
+  padding: 12px 14px;
+  border-left: 4px solid var(--amber);
+  background: var(--panel);
+  border-radius: 0 8px 8px 0;
+}
+.fine { color: var(--ink-dim); font-size: 13.5px; }
+.back { font-weight: 600; }
+
+.empty {
+  grid-column: 1 / -1;
+  padding: 32px;
+  text-align: center;
+  color: var(--ink-dim);
+  background: var(--panel);
+  border: 1px dashed var(--panel-edge);
+  border-radius: 12px;
+}
+
+footer {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px 40px;
+  color: var(--ink-dim);
+  font-size: 13.5px;
+}
+
+footer p { margin: 6px 0; }
+
+@media (max-width: 860px) {
+  .deals { grid-template-columns: repeat(2, 1fr); }
+  .hero h1 { font-size: 27px; }
+}
+
+@media (max-width: 560px) {
+  .deals { grid-template-columns: 1fr; }
+  .filters { position: static; }
+  .brand { font-size: 25px; }
+  .hero h1 { font-size: 24px; }
+  .detail dl { grid-template-columns: 1fr; gap: 0; }
+  .detail dd { margin-bottom: 10px; }
+}
